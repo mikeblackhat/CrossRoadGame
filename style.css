@@ -1,0 +1,129 @@
+@import url("https://fonts.googleapis.com/css?family=Press+Start+2P");
+
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+}
+
+.game {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-family: "Press Start 2P", cursive;
+}
+
+#controls {
+  position: absolute;
+  bottom: 20px;
+  min-width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#controls div {
+  display: grid;
+  grid-template-columns: 50px 50px 50px;
+  gap: 10px;
+}
+
+#controls button {
+  width: 100%;
+  height: 40px;
+  background-color: white;
+  border: 1px solid lightgray;
+  box-shadow: 3px 5px 0px 0px rgba(0, 0, 0, 0.75);
+  cursor: pointer;
+  outline: none;
+}
+
+#controls button:first-of-type {
+  grid-column: 1/-1;
+}
+
+#score {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+
+  font-size: 2em;
+  color: white;
+}
+
+#timer {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+
+  font-size: 2em;
+  color: white;
+}
+
+#result-container,
+#start-screen-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.7);
+  /* Oscurecemos un poco más para que resalte la caja */
+  z-index: 1000;
+}
+
+#result,
+#start-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fff;
+  padding: 50px;
+  border: 6px solid #000;
+  box-shadow: 12px 12px 0px 0px rgba(0, 0, 0, 1);
+  text-align: center;
+}
+
+#result h1,
+#start-screen h1 {
+  margin: 0 0 20px 0;
+  font-size: 2.5em;
+  color: #333;
+}
+
+#result p,
+#start-screen p {
+  margin-bottom: 30px;
+  color: #666;
+}
+
+#result button,
+#start-screen button {
+  background-color: #4cd137;
+  /* Verde más vibrante para el inicio */
+  padding: 15px 40px;
+  font-family: inherit;
+  font-size: 1.2em;
+  cursor: pointer;
+  border: 4px solid #000;
+  box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+  transition: all 0.1s;
+}
+
+#result button {
+  background-color: #e84118;
+  /* Rojo para reintentar */
+}
+
+#result button:active,
+#start-screen button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 1);
+}
